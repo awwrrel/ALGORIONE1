@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Teknik Elektro UNSRAT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="logo-unsrat.png" alt="Logo UNSRAT">
+        <h2>TEKNIK ELEKTRO UNSRAT</h2>
+
+    </div>
+
+    <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="lab.html">Laboratorium</a></li>
+        <li><a href="kelompok.html">Anggota</a></li>
+    </ul>
+    
+  <button id="logoutBtn" onclick="logout()" style="display:none;">
+    Logout
+</button>
+</a>
+    <div class="admin-nav">
+    <a href="login.html">Admin</a>
+</div>
+
+</nav>
+
+<header class="page-header">
+    <h1>Profil Program Studi</h1>
+
+</header>
+
+<section class="profil-banner">
+
+    <div class="banner-item">
+        <img src="atas.png" alt="Gedung Teknik Unsrat">
+    </div>
+
+    <div class="banner-item">
+        <img src="depan.png" alt="Teknik Elektro Unsrat">
+    </div>
+
+</section>
+
+<section class="content-section">
+
+    <div class="content-card">
+        <h2>Sejarah Singkat</h2>
+    
+
+
+        <p>Program Studi Teknik Elektro Universitas Sam Ratulangi (Unsrat) berawal dari perkembangan Fakultas Teknik yang didirikan pada tahun 1964 di lingkungan Universitas Sam Ratulangi. Seiring meningkatnya kebutuhan tenaga teknik di Sulawesi Utara, Fakultas Teknik terus mengembangkan program pendidikannya.</p>
+
+        <p>Pada tahun 1978, Program D-III Teknik Elektro mulai dibuka untuk memenuhi kebutuhan tenaga teknis tingkat madya di bidang ketenagalistrikan dan teknologi. Perkembangan ini menjadi langkah awal lahirnya pendidikan Teknik Elektro di Unsrat.</p>
+
+        <p>Selanjutnya, berdasarkan Surat Keputusan Direktur Jenderal Pendidikan Tinggi Nomor 511 dan 512 Tahun 1992, Program Studi S1 Teknik Elektro resmi dibuka dan mulai menerima mahasiswa pada tahun 1993. Perkembangan program studi ini semakin diperkuat dengan pembentukan Jurusan Teknik Elektro pada tahun 1998 melalui SK Dirjen Dikti Nomor 457/DIKTI/Kep/1998.</p>
+
+        <p>Seiring berjalannya waktu, Program Studi Teknik Elektro terus berkembang dalam bidang pendidikan, penelitian, dan pengabdian kepada masyarakat. Pada tahun 2009, Jurusan Teknik Elektro juga dipercaya mengelola Program Studi Teknik Informatika, menunjukkan peran strategisnya dalam pengembangan ilmu pengetahuan dan teknologi di Universitas Sam Ratulangi.</p>
+
+        <p>Hingga saat ini, Program Studi Teknik Elektro Universitas Sam Ratulangi terus berkomitmen menghasilkan lulusan yang kompeten, inovatif, dan mampu bersaing dalam perkembangan teknologi modern.</p>
+  
+
+    </div>
+
+    <div class="content-card">
+        <h2>Visi</h2>
+
+        <p>
+            Menjadi Pusat Pendidikan, Penelitian dan Pengabdian
+            Masyarakat bidang Elektroteknik yang unggul dan berbudaya.
+        </p>
+   
+
+    </div>
+
+    <div class="content-card">
+        <h2>Misi</h2>
+
+        <ul>
+            <li>Menyelenggarakan proses pendidikan elektroteknik yang berkualitas dan berbudaya.</li>
+            <li>Mengembangkan penelitian di bidang elektroteknik.</li>
+            <li>Melaksanakan pengabdian kepada masyarakat yang berdaya saing.</li>
+        </ul>
+
+    </div>
+
+    <div class="content-card">
+        <h2>Tujuan</h2>
+
+        <ul>
+            <li>Menghasilkan lulusan yang kompeten dan berintegritas.</li>
+            <li>Mengembangkan kualitas penyelenggaraan pendidikan.</li>
+            <li>Mengikuti perkembangan teknologi dalam pendidikan dan penelitian.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Teknik Elektro UNSRAT | Kelompok ALGORIONE</p>
+</footer>
+<script>
+
+// CEK ADMIN LOGIN
+if(localStorage.getItem("admin")==="true"){
+
+    document.getElementById("logoutBtn")
+    .style.display="inline-block";
+
+    document.querySelectorAll(
+    ".content-card, .dosen-card, .card, .page-header"
+    ).forEach(item=>{
+
+        item.contentEditable = true;
+
+        item.style.border =
+        "2px dashed #F4C430";
+
+    });
+
+}
+
+// LOGOUT
+function logout(){
+
+    localStorage.removeItem("admin");
+
+    alert("Berhasil Logout!");
+
+   window.location.href="index.html";
+
+}
+
+</script>
+</body>
+</html>

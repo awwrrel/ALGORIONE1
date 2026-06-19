@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login Admin</title>
+
+<style>
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+    background:#f5f7fa;
+}
+
+.login-box{
+    background:white;
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+
+    width:300px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+
+    background:#0A2342;
+    color:white;
+
+    border:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="login-box">
+
+<h2>Login Admin</h2>
+
+<input type="password" id="password">
+
+<button onclick="loginAdmin()">
+Masuk
+</button>
+
+</div>
+
+<script>
+
+function loginAdmin(){
+
+let pass =
+document.getElementById("password").value;
+
+if(pass==="awwrrel"){
+
+localStorage.setItem("admin","true");
+
+alert("Login berhasil");
+
+window.location.href="index.html";
+
+}
+else{
+
+alert("Password salah");
+
+}
+
+}
+
+</script>
+<script>
+function logout(){
+    localStorage.removeItem("isAdmin");
+    alert("Berhasil Logout!");
+    window.location.href="index.html";
+}
+</script>
+</body>
+</html>

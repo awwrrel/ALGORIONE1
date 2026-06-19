@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggota Kelompok</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="logo-unsrat.png" alt="Logo UNSRAT">
+        <h2>TEKNIK ELEKTRO UNSRAT</h2>
+
+    </div>
+
+    <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="lab.html">Laboratorium</a></li>
+        <li><a href="kelompok.html">Anggota</a></li>
+    </ul>
+
+  <button id="logoutBtn" onclick="logout()" style="display:none;">
+    Logout
+</button>
+
+    <div class="admin-nav">
+    <a href="login.html">Admin</a>
+</div>
+    
+</nav>
+
+<header class="page-header">
+    <h1>Kelompok 1 - Algoritma Pemrograman B </h1>
+
+</header>
+
+<!-- DOSEN -->
+<section class="dosen-section">
+
+    <div class="dosen-card">
+        <img src="mner.jpg" alt="Dosen">
+        <div class="dosen-info">
+            <h2>Dosen Pengampu</h2>
+            <p><b>Nama:</b> ARIE SALMON MATIUS LUMENTA</p>
+            <p><b>NIDN:</b> 197304172000031001</p>
+            <p>Teknik Elektro UNSRAT</p>
+
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ANGGOTA -->
+<section class="anggota-section">
+
+    <h1>Anggota Kelompok</h1>
+
+    <div class="anggota-container">
+
+        <div class="card">
+            <img src="img/anggota1.jpg">
+            <h3>DION WILLY PULISIR</h3>
+            <p>250211030025</p>
+
+        </div>
+
+        <div class="card">
+            <img src="img/anggota2.jpg">
+            <h3>WILLIAM MIRACLE ALEXANDER RAU</h3>
+            <p>250211030029</p>
+
+        </div>
+
+        <div class="card">
+            <img src="orel.jpeg">
+            <h3>AURELLYAN ZIHAN SUHBAN</h3>
+            <p>250211030031</p>
+
+        </div>
+
+        <div class="card">
+            <img src="img/anggota4.jpg">
+            <h3>CHRISTOPHE MIRACLE PENSE</h3>
+
+        </div>
+
+        <div class="card">
+            <img src="benaya.jpeg">
+            <h3>BENAYA GILBERT GOJALI</h3>
+            <p>250211030050</p>
+
+        </div>
+
+        <div class="card">
+            <img src="alom.jpeg">
+            <h3>SHALOM THEOFILUS SIBY</h3>
+            <p>250211030096</p>
+
+        </div>
+
+        <div class="card">
+            <img src="gilbert.jpeg">
+            <h3>GILBERTUS LODEWIYK NATAN UNDAP</h3>
+            <p>250211030112</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// CEK ADMIN LOGIN
+if(localStorage.getItem("admin")==="true"){
+
+    document.getElementById("logoutBtn")
+    .style.display="inline-block";
+
+    document.querySelectorAll(
+    ".content-card, .dosen-card, .card, .page-header"
+    ).forEach(item=>{
+
+        item.contentEditable = true;
+
+        item.style.border =
+        "2px dashed #F4C430";
+
+    });
+
+}
+
+// LOGOUT
+function logout(){
+
+    localStorage.removeItem("admin");
+
+    alert("Berhasil Logout!");
+
+    window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

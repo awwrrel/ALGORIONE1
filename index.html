@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Teknik Elektro UNSRAT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo-area">
+            <img src="logo-unsrat.png" alt="Logo UNSRAT">
+            <h2>TEKNIK ELEKTRO UNSRAT</h2>
+
+
+        </div>
+
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="lab.html">Laboratorium</a></li>
+            <li><a href="kelompok.html">Anggota</a></li>
+        </ul>
+<button id="logoutBtn" onclick="logout()" style="display:none;">
+    Logout
+</button>
+        
+    </nav>
+
+    <section class="hero">
+        <h1>PROGRAM STUDI TEKNIK ELEKTRO</h1>
+        <h2>UNIVERSITAS SAM RATULANGI</h2>
+        <h2 class="brand">ALGORIONE</h2>
+        
+    
+        <button class="toggle-btn" onclick="toggleMenu()">Menu Utama</button>
+        <div id="hidden-buttons" class="hidden-menu">
+        <a href="profil.html">Profil</a>
+        <a href="lab.html">Laboratorium</a>
+        <a href="kelompok.html">Anggota</a>
+        <a href="login.html" class="admin-btn">
+            Admin </a>
+    </div> 
+</section>
+
+
+
+<script>
+    function toggleMenu() {
+    var menu = document.getElementById("hidden-buttons");
+    menu.classList.toggle("show");
+}
+
+// CEK ADMIN LOGIN
+if(localStorage.getItem("admin")==="true"){
+
+    document.getElementById("logoutBtn")
+    .style.display="inline-block";
+
+    document.querySelectorAll(
+    ".content-card, .dosen-card, .card, .page-header"
+    ).forEach(item=>{
+
+        item.contentEditable = true;
+
+        item.style.border =
+        "2px dashed #F4C430";
+
+    });
+
+}
+
+// LOGOUT
+function logout(){
+
+    localStorage.removeItem("admin");
+
+    alert("Berhasil Logout!");
+
+   window.location.href="index.html";
+
+}
+
+</script>
+
+
+</body>
+</html>

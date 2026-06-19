@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorium - Teknik Elektro UNSRAT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="logo-unsrat.png" alt="Logo UNSRAT">
+        <h2>TEKNIK ELEKTRO UNSRAT</h2>
+
+    </div>
+
+    <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="lab.html">Laboratorium</a></li>
+        <li><a href="kelompok.html">Anggota</a></li>
+    </ul>
+<button id="logoutBtn" onclick="logout()" style="display:none;">
+    Logout
+</button>
+    <div class="admin-nav">
+    <a href="login.html">Admin</a>
+</div>
+
+</nav>
+
+<header class="page-header">
+    <h1>Laboratorium Teknik Elektro</h1>
+
+</header>
+
+<!-- HEADER IMAGE 16:9 -->
+<section class="lab-banner">
+    <img src="labfatek.jpg" alt="Laboratorium Teknik Elektro">
+</section>
+
+<section class="content-section">
+
+    <!-- INTRO CARD -->
+    <div class="lab-intro">
+        <p>
+            Program Studi Teknik Elektro UNSRAT memiliki beberapa bidang keahlian dan laboratorium penunjang,
+            yaitu Teknik Tenaga Listrik dan Tegangan Tinggi, Teknik Kendali dan Kecerdasan Buatan,
+            Elektronika dan Instrumentasi, serta Teknik Komputer, Jaringan, dan Komputasi,
+            yang digunakan untuk mendukung pembelajaran, praktikum, dan penelitian mahasiswa.
+        </p>
+
+        
+    </div>
+
+    <div class="lab-container">
+
+        <!-- LAB 1 -->
+        <div class="lab-card">
+            <div class="lab-gallery">
+                <img src="tenaga1.jpeg" alt="Lab Tenaga 1">
+                <img src="tenaga2.jpeg" alt="Lab Tenaga 2">
+            </div>
+            <div class="lab-info">
+                <h3>Teknik Tenaga Listrik dan Tegangan Tinggi</h3>
+                <p>Berfokus pada sistem tenaga listrik yang mencakup proses pembangkitan, transmisi, distribusi, serta analisis dan pengukuran tegangan tinggi dalam sistem kelistrikan.
+
+                </div>
+        </div>
+
+        <!-- LAB 2 -->
+        <div class="lab-card">
+            <div class="lab-gallery">
+                <img src="kendali1.jpeg" alt="Lab Kendali 1">
+                <img src="kendali2.jpeg" alt="Lab Kendali 2">
+            </div>
+            <div class="lab-info">
+                <h3>Teknik Kendali dan Kecerdasan Buatan</h3>
+                <p>Mempelajari sistem kendali otomatis, pemodelan sistem, serta penerapan kecerdasan buatan (AI) dan Internet of Things (IoT) untuk pengendalian dan monitoring sistem secara cerdas.
+
+                </div>
+        </div>
+
+        <!-- LAB 3 -->
+        <div class="lab-card">
+            <div class="lab-gallery">
+                <img src="elek1.jpeg" alt="Lab Elektronika 1">
+                <img src="elek2.jpeg" alt="Lab Elektronika 2">
+            </div>
+            <div class="lab-info">
+                <h3>Elektronika dan Instrumentasi</h3>
+                <p>Berfokus pada perancangan, analisis, dan pengembangan sistem elektronika serta instrumentasi untuk pengukuran, pengendalian, dan aplikasi teknologi modern.
+ 
+                </div>
+        </div>
+
+        <!-- LAB 4 -->
+        <div class="lab-card">
+            <div class="lab-gallery">
+                <img src="biomedic1.jpeg" alt="Lab Komputer 1">
+                <img src="biomedic2.jpeg" alt="Lab Komputer 2">
+            </div>
+            <div class="lab-info">
+                <h3>Teknik Komputer, Jaringan dan Komputasi</h3>
+                <p>Mempelajari sistem komputer, jaringan, pemrograman, serta komputasi modern yang mencakup pengembangan aplikasi, jaringan komputer, dan sistem berbasis IoT.
+                </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Teknik Elektro UNSRAT | Kelompok ALGORIONE</p>
+</footer>
+<script>
+
+// CEK ADMIN LOGIN
+if(localStorage.getItem("admin")==="true"){
+
+    document.getElementById("logoutBtn")
+    .style.display="inline-block";
+
+    document.querySelectorAll(
+    "h1, h2, h3, h4, h5, h6, p, li"
+    ).forEach(item=>{
+
+        item.contentEditable = true;
+
+        item.style.border =
+        "1px dashed #F4C430";
+
+        item.style.padding = "3px";
+
+    });
+
+}
+
+// LOGOUT
+function logout(){
+
+    localStorage.removeItem("admin");
+
+    alert("Berhasil Logout!");
+
+    window.location.href="index.html";
+
+}
+
+
+</script>
+
+</body>
+</html>

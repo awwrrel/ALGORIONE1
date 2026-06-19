@@ -1,0 +1,50 @@
+/* ========================= */
+/* FOTO PROFIL */
+/* ========================= */
+
+.profil-banner{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+
+    margin:30px auto;
+}
+
+.banner-item{
+    width:280px;
+}
+
+.banner-item img{
+    width:100%;
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+    border:4px solid white;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.15);
+
+    transition:0.3s;
+}
+
+.banner-item img:hover{
+    transform:scale(1.03);
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .profil-banner{
+        flex-direction:column;
+    }
+
+    .banner-item{
+        width:90%;
+        max-width:320px;
+    }
+
+}
